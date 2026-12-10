@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <title data-i18n="title">Beyond Triangles · 3D Scene Representations</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script defer src="src/scene.js"></script>
+  <script defer src="src/render.js"></script>
+  <script defer src="src/locale.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <main class="lab">
+    <header class="intro">
+      <p class="eyebrow" data-i18n="lab">3DGS Rendering Lab</p>
+      <div class="language" role="group" aria-label="Language" data-i18n="language" data-i18n-attributes="aria-label">
+        <button type="button" lang="en" aria-label="English" aria-pressed="true" data-language="en">EN</button>
+        <button type="button" lang="zh-CN" aria-label="简体中文" aria-pressed="false" data-language="zh-CN">中文</button>
+      </div>
+      <h1 data-i18n="heading">Beyond Triangles</h1>
+      <p data-i18n="subtitle">Explore three representations of the same scene with one camera.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="stage" aria-label="3D scene" data-i18n="scene" data-i18n-attributes="aria-label">
+        <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Interactive 3D viewport" aria-describedby="camera-help" data-i18n="viewport" data-i18n-attributes="aria-label">
+          <canvas id="drawing" aria-hidden="true"></canvas>
+          <canvas id="geometry" aria-hidden="true"></canvas>
+          <div class="view-label"><span></span><b id="view-mode">Triangle Mesh</b></div>
+          <div id="view-error" class="view-error" role="status" hidden></div>
+        </div>
+        <footer class="stage-footer">
+          <p id="camera-help"><span data-i18n="cameraHelp">Drag to orbit · Scroll or pinch to zoom</span><span class="keyboard-help" data-i18n="keyboardHelp"> · Arrow keys to orbit</span></p>
+          <div class="camera-controls" aria-label="Camera controls" data-i18n="cameraControls" data-i18n-attributes="aria-label">
+            <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out" data-i18n="zoomOut" data-i18n-attributes="aria-label title">−</button>
+            <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in" data-i18n="zoomIn" data-i18n-attributes="aria-label title">+</button>
+            <button type="button" id="reset" data-i18n="reset">Reset view</button>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="controls" aria-label="Experiment controls" data-i18n="controls" data-i18n-attributes="aria-label">
+        <fieldset>
+          <legend data-i18n="representation">Representation</legend>
+          <label class="mode"><input type="radio" name="mode" value="mesh" checked><span><b id="mesh-name" data-i18n="meshName">Triangle Mesh</b><small data-i18n="mesh">Connected triangles</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="points"><span><b id="points-name" data-i18n="pointsName">Point Cloud</b><small data-i18n="points">Discrete samples</small></span></label>
+          <label class="mode"><input type="radio" name="mode" value="gaussian"><span><b id="gaussian-name" data-i18n="gaussianName">Gaussian</b><small data-i18n="gaussian">Oriented Gaussians</small></span></label>
+        </fieldset>
+
+        <fieldset class="overlays">
+          <legend data-i18n="aids">Viewing aids</legend>
+          <label class="toggle"><input type="checkbox" id="guides" checked><span data-i18n="guides">Grid and axes</span></label>
+          <label class="toggle"><input type="checkbox" id="outlines" disabled><span data-i18n="outlines">Gaussian outlines</span></label>
+          <label class="toggle"><input type="checkbox" id="sorting" aria-controls="sorting-panel"><span data-i18n="sorting">Alpha compositing experiment</span></label>
+        </fieldset>
+
+        <div class="readout">
+          <span id="count"></span>
+          <output id="footprint" hidden></output>
+          <p id="observation" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="sorting-panel" class="sorting-panel" hidden aria-labelledby="sorting-title">
+      <h2 id="sorting-title" data-i18n="sortingTitle">Swap the draw order</h2>
+      <p data-i18n="sortingIntro">The orange Gaussian is closer to the fixed camera. Only the draw order changes between the two views.</p>
+      <div class="comparison">
+        <figure>
+          <figcaption><b data-i18n="farFirst">Far → near</b> <span data-i18n="correct">Correct</span></figcaption>
+          <canvas id="far-first" aria-label="Far-to-near compositing. The orange foreground dominates the overlap." data-i18n="farFirstCanvas" data-i18n-attributes="aria-label"></canvas>
+          <output><span data-i18n="centerPixel">Center pixel</span> <span id="far-first-color"></span></output>
+        </figure>
+        <figure>
+          <figcaption><b data-i18n="nearFirst">Near → far</b> <span data-i18n="reversed">Reversed</span></figcaption>
+          <canvas id="near-first" aria-label="Near-to-far compositing. The blue background dominates the overlap." data-i18n="nearFirstCanvas" data-i18n-attributes="aria-label"></canvas>
+          <output><span data-i18n="centerPixel">Center pixel</span> <span id="near-first-color"></span></output>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

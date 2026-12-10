@@ -1,0 +1,25 @@
+# 3DGS 渲染实验室
+
+[English](README.md) · **简体中文**
+
+面向图形渲染引擎开发者的 3D Gaussian Splatting（3DGS）系列文章和交互 Demo。
+
+## 01 · 三角形之外
+
+如果不使用传统的三角形网格，我们还能如何表示和渲染一个三维世界？第一个 Demo 在同一场景和相机下对比三角网格、点云和高斯泼溅。配套文章待发布。
+
+- 旋转和缩放相机，切换表示方式，对比它们如何覆盖屏幕。放大点云可以看清采样间隙。
+- 打开高斯轮廓，观察屏幕上的椭圆如何随相机变化。
+- 开启透明度合成实验，对比同一对重叠高斯在两种绘制顺序下的结果。
+
+## 本地运行
+
+克隆或下载仓库，用支持 WebGL 的浏览器打开 `demos/01-beyond-triangles/index.html`。Demo 使用原生 JavaScript、WebGL 和 Canvas 2D。界面默认使用英文，右上角可切换到简体中文。
+
+[Demo 目录](demos/01-beyond-triangles/) · [实现说明](demos/01-beyond-triangles/README.md)
+
+如果已安装 Node.js，可在仓库根目录运行几何检查。
+
+```bash
+node --test demos/01-beyond-triangles/scene.test.cjs
+```
