@@ -12,7 +12,7 @@ How else can we represent and render a 3D world if we set aside triangle meshes?
 
 - Orbit and zoom, then switch representations to see how they cover the screen. Zoom in on the point cloud to see the sampling gaps.
 - Enable Gaussian outlines to inspect how the projected ellipse changes with the camera.
-- Open the alpha compositing experiment to compare both draw orders for the same pair of overlapping Gaussians.
+- In Gaussian mode, open the alpha compositing experiment to compare both draw orders for the same pair of overlapping Gaussians.
 
 ## Run locally
 

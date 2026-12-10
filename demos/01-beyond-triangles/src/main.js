@@ -79,7 +79,11 @@ function setMode(nextMode) {
   byId('view-mode').textContent = byId(`${mode}-name`).textContent;
   byId('count').textContent = `${count} ${unit}`;
   byId('observation').textContent = description;
-  outlines.disabled = mode !== 'gaussian';
+  const showGaussianControls = mode === 'gaussian';
+  outlines.disabled = !showGaussianControls;
+  sorting.disabled = !showGaussianControls;
+  if (!showGaussianControls) sorting.checked = false;
+  sortingPanel.hidden = !sorting.checked;
   invalidate();
 }
 
@@ -193,7 +197,6 @@ const resize = new ResizeObserver(() => {
 });
 resize.observe(viewport);
 resize.observe(byId('far-first'));
-sortingPanel.hidden = !sorting.checked;
 for (const button of languageButtons) {
   button.addEventListener('click', () => {
     language = button.dataset.language;
