@@ -5,14 +5,14 @@ function createGeometryRenderer(canvas, scene) {
   const vertexCode = `
     attribute vec3 position;
     attribute vec3 color;
-    uniform vec3 right, up, backward;
+    uniform vec3 right, up, backward, viewOffset;
     uniform vec2 screenScale, depthScale;
-    uniform float distance, pointSize;
+    uniform float pointSize;
     varying vec3 surfaceColor;
     void main() {
-      float z = distance - dot(backward, position);
-      gl_Position = vec4(dot(right, position) * screenScale.x,
-                         dot(up, position) * screenScale.y,
+      float z = viewOffset.z - dot(backward, position);
+      gl_Position = vec4((dot(right, position) + viewOffset.x) * screenScale.x,
+                         (dot(up, position) + viewOffset.y) * screenScale.y,
                          depthScale.x * z + depthScale.y, z);
       gl_PointSize = pointSize;
       surfaceColor = color;
@@ -52,20 +52,19 @@ function createGeometryRenderer(canvas, scene) {
     gl.vertexAttribPointer(attribute, 3, gl.FLOAT, false, 24, offset);
   }
   const uniforms = Object.fromEntries([
-    'right', 'up', 'backward', 'screenScale', 'depthScale', 'distance', 'pointSize', 'drawPoints',
+    'right', 'up', 'backward', 'viewOffset', 'screenScale', 'depthScale', 'pointSize', 'drawPoints',
   ].map(name => [name, gl.getUniformLocation(program, name)]));
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
 
-  return function drawGeometry(camera, drawPoints, pixelRatio) {
+  return function drawGeometry(camera, drawPoints, pointSize) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    for (const key of ['right', 'up', 'backward']) gl.uniform3fv(uniforms[key], camera[key]);
+    for (const key of ['right', 'up', 'backward', 'viewOffset']) gl.uniform3fv(uniforms[key], camera[key]);
     gl.uniform2f(uniforms.screenScale, 2 * camera.focal / camera.width, 2 * camera.focal / camera.height);
     const { near, far } = camera;
     gl.uniform2f(uniforms.depthScale, (far + near) / (far - near), -2 * far * near / (far - near));
-    gl.uniform1f(uniforms.distance, camera.distance);
-    gl.uniform1f(uniforms.pointSize, 3.8 * pixelRatio);
+    gl.uniform1f(uniforms.pointSize, pointSize);
     gl.uniform1i(uniforms.drawPoints, drawPoints ? 1 : 0);
     if (drawPoints) gl.drawArrays(gl.POINTS, 0, scene.samples.length);
     else gl.drawElements(gl.TRIANGLES, scene.triangles.length, gl.UNSIGNED_SHORT, 0);

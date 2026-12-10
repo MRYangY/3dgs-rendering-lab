@@ -64,7 +64,7 @@ function createScene() {
       const next = (j + 1) % sphereSegments;
       const a = sphereStart + i * sphereSegments + j;
       const b = sphereStart + i * sphereSegments + next;
-      triangles.push(a, a + sphereSegments, b, b, a + sphereSegments, b + sphereSegments);
+      triangles.push(a, b, a + sphereSegments, b, b + sphereSegments, a + sphereSegments);
     }
   }
   const north = samples.length;
@@ -74,7 +74,7 @@ function createScene() {
   for (let j = 0; j < sphereSegments; j++) {
     const next = (j + 1) % sphereSegments;
     const lastRing = sphereStart + (sphereRings - 1) * sphereSegments;
-    triangles.push(north, sphereStart + j, sphereStart + next, south, lastRing + next, lastRing + j);
+    triangles.push(north, sphereStart + next, sphereStart + j, south, lastRing + j, lastRing + next);
   }
 
   for (const sample of samples) {
@@ -84,30 +84,39 @@ function createScene() {
   return { samples, triangles, featured: 3 * tubeSegments + 2 };
 }
 
-function createCamera(yaw, pitch, distance, width, height, focal = Math.min(height * 1.26, width * 1.43)) {
+function createCamera(yaw, pitch, distance, width, height, {
+  focal = Math.min(height * 1.26, width * 1.43),
+  target = [0, 0, 0],
+} = {}) {
   const sy = Math.sin(yaw);
   const cy = Math.cos(yaw);
   const sp = Math.sin(pitch);
   const cp = Math.cos(pitch);
+  const right = [cy, 0, -sy];
+  const up = [-sy * sp, cp, -cy * sp];
+  const backward = [sy * cp, sp, cy * cp];
   return {
-    right: [cy, 0, -sy],
-    up: [-sy * sp, cp, -cy * sp],
-    backward: [sy * cp, sp, cy * cp],
-    distance, width, height, focal,
+    right, up, backward,
+    viewOffset: [-dot(right, target), -dot(up, target), distance + dot(backward, target)],
+    width, height, focal,
     near: 0.12,
     far: 40,
   };
 }
 
 function viewPosition(point, camera) {
-  return [dot(camera.right, point), dot(camera.up, point), camera.distance - dot(camera.backward, point)];
+  return [
+    dot(camera.right, point) + camera.viewOffset[0],
+    dot(camera.up, point) + camera.viewOffset[1],
+    camera.viewOffset[2] - dot(camera.backward, point),
+  ];
 }
 
 function projectView([x, y, z], camera) {
   return { x: camera.width / 2 + camera.focal * x / z, y: camera.height / 2 - camera.focal * y / z, z };
 }
 
-function projectGaussian(sample, camera) {
+function projectGaussian(sample, camera, gaussianScale = 1) {
   const [x, y, z] = viewPosition(sample.position, camera);
   if (z <= camera.near) return null;
 
@@ -115,8 +124,9 @@ function projectGaussian(sample, camera) {
   let xx = 0;
   let xy = 0;
   let yy = 0;
+  const projectionScale = camera.focal * gaussianScale / z;
   for (const [index, axis] of [sample.tangentU, sample.tangentV, sample.normal].entries()) {
-    const scale = camera.focal * sample.sigma[index] / z;
+    const scale = projectionScale * sample.sigma[index];
     const dz = -dot(camera.backward, axis);
     const dx = scale * (dot(camera.right, axis) - x * dz / z);
     const dy = -scale * (dot(camera.up, axis) - y * dz / z);

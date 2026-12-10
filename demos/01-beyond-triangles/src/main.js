@@ -4,6 +4,9 @@ const drawing = byId('drawing');
 const geometry = byId('geometry');
 const context = drawing.getContext('2d');
 const outlines = byId('outlines');
+const isolate = byId('isolate');
+const pointSize = byId('point-size');
+const gaussianScale = byId('gaussian-scale');
 const sorting = byId('sorting');
 const sortingPanel = byId('sorting-panel');
 const scene = createScene();
@@ -37,32 +40,36 @@ function render() {
   canvasSize(geometry, width, height, pixelRatio);
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.clearRect(0, 0, width, height);
-  const camera = createCamera(orbit.yaw, orbit.pitch, orbit.distance, width, height);
+  const showGaussian = mode === 'gaussian';
+  const isolated = showGaussian && isolate.checked;
+  const distance = isolated ? orbit.distance * 0.48 : orbit.distance;
+  const target = isolated ? scene.samples[scene.featured].position : undefined;
+  const camera = createCamera(orbit.yaw, orbit.pitch, distance, width, height, { target });
   if (byId('guides').checked) drawGuides(context, camera);
 
-  const showGaussian = mode === 'gaussian';
   const showContours = showGaussian && outlines.checked;
   const footprint = byId('footprint');
-  footprint.hidden = !showContours;
+  footprint.hidden = !(showContours || isolated);
   geometry.hidden = showGaussian || !drawGeometry;
   const error = byId('view-error');
   error.hidden = showGaussian || Boolean(drawGeometry);
   if (!error.hidden) error.textContent = dynamicText[language].webglError;
 
   if (showGaussian) {
-    const splats = scene.samples.map(sample => projectGaussian(sample, camera));
+    const scale = gaussianScale.valueAsNumber;
+    const featured = projectGaussian(scene.samples[scene.featured], camera, scale);
+    const splats = isolated ? [featured] : scene.samples.map((sample, index) =>
+      index === scene.featured ? featured : projectGaussian(sample, camera, scale));
     const visible = splats.filter(Boolean).sort(farToNear);
     for (const splat of visible) drawSplat(context, splat, 0.65);
     if (showContours) {
-      const featured = splats[scene.featured];
-      for (const splat of visible) drawContour(context, splat, false);
-      if (featured) {
-        drawContour(context, featured, true);
-        footprint.textContent = `${dynamicText[language].footprint} ${Math.round(4 * featured.major)} × ${Math.round(4 * featured.minor)} px`;
-      }
+      for (const splat of visible) drawContour(context, splat, splat === featured);
+    }
+    if ((showContours || isolated) && featured) {
+      footprint.textContent = `${dynamicText[language].footprint} ${Math.round(4 * featured.major)} × ${Math.round(4 * featured.minor)} px`;
     }
   } else if (drawGeometry) {
-    drawGeometry(camera, mode === 'points', pixelRatio);
+    drawGeometry(camera, mode === 'points', pointSize.valueAsNumber * pixelRatio);
   }
   byId('zoom-in').disabled = orbit.distance <= minDistance;
   byId('zoom-out').disabled = orbit.distance >= maxDistance;
@@ -75,12 +82,16 @@ function invalidate() {
 function setMode(nextMode) {
   mode = nextMode;
   const [unit, description] = dynamicText[language][mode];
+  const showGaussianControls = mode === 'gaussian';
+  const isolated = showGaussianControls && isolate.checked;
   const count = mode === 'mesh' ? scene.triangles.length / 3 : scene.samples.length;
   byId('view-mode').textContent = byId(`${mode}-name`).textContent;
-  byId('count').textContent = `${count} ${unit}`;
+  byId('count').textContent = isolated ? `1 ${dynamicText[language].singleGaussian}` : `${count} ${unit}`;
   byId('observation').textContent = description;
-  const showGaussianControls = mode === 'gaussian';
+  pointSize.disabled = mode !== 'points';
+  gaussianScale.disabled = !showGaussianControls;
   outlines.disabled = !showGaussianControls;
+  isolate.disabled = !showGaussianControls;
   sorting.disabled = !showGaussianControls;
   if (!showGaussianControls) sorting.checked = false;
   sortingPanel.hidden = !sorting.checked;
@@ -149,6 +160,16 @@ for (const radio of document.querySelectorAll('input[name="mode"]')) {
 }
 byId('guides').addEventListener('change', invalidate);
 outlines.addEventListener('change', invalidate);
+isolate.addEventListener('change', () => setMode(mode));
+for (const [slider, format] of [[pointSize, value => `${value} px`], [gaussianScale, value => `${value.toFixed(2)}×`]]) {
+  const output = byId(`${slider.id}-value`);
+  const updateSize = () => {
+    output.value = format(slider.valueAsNumber);
+    invalidate();
+  };
+  slider.addEventListener('input', updateSize);
+  updateSize();
+}
 
 function renderSorting() {
   if (sortingPanel.hidden) return;
@@ -168,7 +189,7 @@ function renderSorting() {
     ctx.fillStyle = '#191d20';
     ctx.fillRect(0, 0, width, height);
     const focal = Math.min(width * 1.3, height * 1.7);
-    const camera = createCamera(0, 0, 4.2, width, height, focal);
+    const camera = createCamera(0, 0, 4.2, width, height, { focal });
     const projections = pair.map(sample => projectGaussian(sample, camera)).sort(farToNear);
     if (reverse) projections.reverse();
     for (const splat of projections) drawSplat(ctx, splat, 0.95);

@@ -10,8 +10,11 @@ How else can we represent and render a 3D world if we set aside triangle meshes?
 
 [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/)
 
+![Demo recording showing point size, Gaussian scale, an isolated Gaussian, and alpha compositing](demos/01-beyond-triangles/experiment.gif)
+
 - Orbit and zoom, then switch representations to see how they cover the screen. Zoom in on the point cloud to see the sampling gaps.
-- Enable Gaussian outlines to inspect how the projected ellipse changes with the camera.
+- Adjust **Point Size** in Point Cloud mode and **Gaussian Scale** in Gaussian mode.
+- Enable **Isolate one Gaussian** and **Gaussian outlines**, then orbit to see how the projected ellipse changes with the camera.
 - In Gaussian mode, open the alpha compositing experiment to compare both draw orders for the same pair of overlapping Gaussians.
 
 ## Run locally
@@ -25,3 +28,7 @@ Run the geometry checks from the repository root if you have Node.js installed.
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
 ```
+
+## License
+
+This project is available under the [MIT License](LICENSE). You may use, modify, and distribute the code if you retain the copyright and license notices.
