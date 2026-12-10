@@ -8,6 +8,8 @@ An article series and interactive demos for graphics engine developers learning 
 
 How else can we represent and render a 3D world if we set aside triangle meshes? The first demo uses a shared scene and camera to compare a triangle mesh, a point cloud, and Gaussian splats. The companion article is forthcoming.
 
+[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/)
+
 - Orbit and zoom, then switch representations to see how they cover the screen. Zoom in on the point cloud to see the sampling gaps.
 - Enable Gaussian outlines to inspect how the projected ellipse changes with the camera.
 - Open the alpha compositing experiment to compare both draw orders for the same pair of overlapping Gaussians.
