@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · Rendering a Gaussian</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="math.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><a href="../01-beyond-triangles/index.html" data-zh="← 01　三角形之外">← 01　Beyond Triangles</a>
+<strong data-zh="3DGS 渲染实验室　/　02">3DGS RENDERING LAB　/　02</strong>
+<button id="lang">中文</button></header>
+<div class="title"><h1 data-zh="一个高斯，是怎么画到屏幕上的？">Rendering a single Gaussian</h1>
+<button id="reset" data-zh="全部重置">Reset all</button></div>
+<main>
+<section>
+<h2><i>01</i><span data-zh="世界空间">World space</span><small data-zh="1σ 实体 · 3σ 线框">1σ solid · 3σ wire</small></h2>
+<canvas id="world" tabindex="0" aria-labelledby="orbit"></canvas>
+<footer id="orbit" data-zh="拖动或按方向键环绕相机 · 滚轮调距离">Drag or use arrows to orbit · Scroll to zoom</footer>
+</section>
+<section>
+<h2><i>02</i><span data-zh="屏幕空间">Screen space</span><small>161 × 161 px</small></h2>
+<canvas id="screenView" tabindex="0" aria-labelledby="pick"></canvas>
+<footer id="pick" data-zh="点击或按方向键选像素 · 等高线为 1 / 2 / 3σ">Click or use arrows to sample · 1 / 2 / 3σ contours</footer>
+</section>
+<aside>
+<div class="tabs"><button id="shape" data-zh="椭球">Ellipsoid</button><button id="ball" data-zh="球体">Sphere</button><button id="flat" data-zh="薄片">Disc</button></div>
+<div id="ranges"></div>
+<div id="checks"></div>
+</aside>
+<section class="read">
+<h2><i>03</i><span data-zh="像素取样">Pixel inspector</span><small id="pixel"></small></h2>
+<div class="values">
+<div><label data-zh="屏幕协方差 · px²">Screen covariance · px²</label><div id="matrix"></div></div>
+<div><label data-zh="距中心的偏移 · px">Offset from center · px</label><output id="offset"></output><output id="quad"></output></div>
+<div><label data-zh="不透明度 × 高斯权重">Opacity × Gaussian weight</label><output id="product"></output><output id="result"></output></div>
+</div>
+</section>
+</main>
+<details><summary data-zh="从椭球到像素 · 计算说明">From ellipsoid to pixel · Math notes</summary>
+<p data-zh="缩放表示局部三轴的标准差，依次绕 X、Y、Z 旋转。左图以旁观视角显示相机与示意成像平面。">Scale gives the local standard deviations. Rotations apply in X, Y, Z order. The left view shows the camera and a virtual image plane from outside.</p>
+<code>Σ = R S Sᵀ Rᵀ　 →　 Σ₂ᴅ = J W Σ Wᵀ Jᵀ</code>
+<p data-zh="相机始终瞄准原点，垂直视场角为 50°。W 是世界到相机的旋转。透视投影在中心处线性化，J 的两个非零项均为焦距除以距离（相机 Y 轴向下）。">The camera aims at the origin with a 50° vertical field of view. W rotates into camera space. At the mean, the perspective Jacobian J has two nonzero entries, both focal length divided by distance (Y down).</p>
+<code>q = A dx² + 2 B dx dy + C dy²　 ·　 α = opacity × exp(−q / 2)</code>
+<p data-zh="A、B、C 是逆协方差矩阵的左上、右上、右下元素。虚线框包围 3σ 等高线，框外仍计算衰减。颜色表示 α，未加抗锯齿滤波。">A, B and C are the upper-left, upper-right and lower-right entries of the inverse covariance. The dashed box bounds the 3σ contour. The falloff continues outside it. Color encodes α without antialias filtering.</p>
+</details>
+</body></html>
