@@ -19,13 +19,26 @@ How else can we represent and render a 3D world if we set aside triangle meshes?
 
 ## 02 · Rendering a single Gaussian
 
-[Open the single Gaussian lab](demos/02-single-gaussian/index.html) in a browser. Orbit the camera, reshape the ellipsoid, and select a pixel to trace its weight and alpha. This standalone Canvas 2D demo works offline.
+How does a 3D ellipsoid become a soft ellipse on screen? Follow one Gaussian from world space to a single pixel.
+
+[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/02-single-gaussian/)
+
+![Demo recording showing rotation, sphere and disc presets, camera orbit, and pixel sampling](demos/02-single-gaussian/experiment.gif)
+
+- Adjust **Scale** and **Rotation** to see how the projected ellipse changes.
+- Switch between **Sphere** and **Disc**, then drag in the left view to orbit the camera.
+- Toggle **Bounds**, **Contours**, and **Pixel grid** to inspect the footprint.
+- Click the right view and use the arrow keys to compare weights and alpha at neighboring pixels.
 
 ## Run locally
 
 Clone or download the repository and open `demos/01-beyond-triangles/index.html` in a WebGL-capable browser. The demo uses vanilla JavaScript, WebGL, and Canvas 2D. It opens in English by default and offers a Simplified Chinese toggle.
 
 [Demo folder](demos/01-beyond-triangles/) · [Implementation notes in Chinese](demos/01-beyond-triangles/README.md)
+
+For the second demo, open `demos/02-single-gaussian/index.html` in a browser. It runs offline using Canvas 2D.
+
+[Demo folder](demos/02-single-gaussian/) · [Implementation notes in Chinese](demos/02-single-gaussian/README.md)
 
 Run the geometry checks from the repository root if you have Node.js installed.
 

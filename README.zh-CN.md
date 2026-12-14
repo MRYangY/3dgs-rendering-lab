@@ -19,7 +19,16 @@
 
 ## 02 · 一个高斯，是怎么画到屏幕上的？
 
-用浏览器打开[单高斯实验台](demos/02-single-gaussian/index.html)，切换到中文。拖动左图环绕相机，调整椭球的缩放和旋转，再点击右图取样，查看该像素的高斯权重和透明度。实验使用 Canvas 2D，可离线运行。
+三维椭球投影到屏幕上，怎么就成了一个边缘柔和的椭圆？第二个 Demo 只画一个高斯，可以一路追到单个像素的 Alpha 值。
+
+[在线运行演示](https://mryangy.github.io/3dgs-rendering-lab/demos/02-single-gaussian/)
+
+![演示录屏，展示椭球旋转、球体和薄片切换、相机环绕与像素取样](demos/02-single-gaussian/experiment.gif)
+
+- 调整**缩放**和**旋转**，观察投影椭圆的大小和朝向。
+- 切换**球体**和**薄片**，拖动左图环绕相机，对比两者的投影。
+- 开关**包围盒**、**等高线**和**像素网格**，观察高斯在屏幕上的覆盖范围。
+- 点击右图，用方向键逐个像素移动，比较相邻像素的高斯权重和 Alpha 值。
 
 ## 本地运行
 
@@ -27,10 +36,15 @@
 
 [Demo 目录](demos/01-beyond-triangles/) · [实现说明](demos/01-beyond-triangles/README.md)
 
+第二个 Demo 用浏览器打开 `demos/02-single-gaussian/index.html` 即可离线运行。
+
+[Demo 目录](demos/02-single-gaussian/) · [实现说明](demos/02-single-gaussian/README.md)
+
 如果已安装 Node.js，可在仓库根目录运行几何检查。
 
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
+node --test demos/02-single-gaussian/math.test.cjs
 ```
 
 ## 许可证
