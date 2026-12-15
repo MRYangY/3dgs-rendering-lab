@@ -6,9 +6,9 @@
 
 ## 01 · 三角形之外
 
-如果不使用传统的三角形网格，我们还能如何表示和渲染一个三维世界？第一个 Demo 在同一场景和相机下对比三角网格、点云和高斯泼溅。配套文章待发布。
+如果不使用传统的三角形网格，我们还能如何表示和渲染一个三维世界？第一个 Demo 在同一场景和相机下对比三角网格、点云和高斯泼溅。
 
-[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/)
+**[阅读中文文章](articles/01-beyond-triangles/zh-CN.md)** · [打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/)
 
 ![演示录屏，依次展示点大小、高斯缩放、单高斯观察和透明度合成](demos/01-beyond-triangles/experiment.gif)
 
@@ -21,7 +21,7 @@
 
 三维椭球投影到屏幕上，怎么就成了一个边缘柔和的椭圆？第二个 Demo 只画一个高斯，可以一路追到单个像素的 Alpha 值。
 
-[在线运行演示](https://mryangy.github.io/3dgs-rendering-lab/demos/02-single-gaussian/)
+**[阅读中文文章](articles/02-single-gaussian/zh-CN.md)** · [打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/02-single-gaussian/)
 
 ![演示录屏，展示椭球旋转、球体和薄片切换、相机环绕与像素取样](demos/02-single-gaussian/experiment.gif)
 
