@@ -32,9 +32,15 @@ How does a 3D ellipsoid become a soft ellipse on screen? Follow one Gaussian fro
 
 ## 03 · Sorting & blending Gaussians
 
-[Open the interactive demo](demos/03-sorting-and-blending/index.html) · [Experiment guide](demos/03-sorting-and-blending/README.md)
-
 Orbit the camera, reverse depth order and inspect each layer’s contribution to a pixel. Compare early termination with full compositing.
+
+[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
+
+![Demo recording showing depth order, camera orbit, pixel inspection and early termination](demos/03-sorting-and-blending/experiment.gif)
+
+- Select **Two Gaussians** and reverse the order to compare RGB at the center pixel.
+- Drag the world view to inspect the scene. Drag the render to orbit the camera, then click a pixel to see each layer’s contribution.
+- Increase the layer count and adjust **Stop below T** to compare blend counts and color error.
 
 ## Run locally
 
@@ -45,6 +51,10 @@ Clone or download the repository and open `demos/01-beyond-triangles/index.html`
 For the second demo, open `demos/02-single-gaussian/index.html` in a browser. It runs offline using Canvas 2D.
 
 [Demo folder](demos/02-single-gaussian/) · [Implementation notes in Chinese](demos/02-single-gaussian/README.md)
+
+Open `demos/03-sorting-and-blending/index.html` offline. Keep the first two demo folders alongside it for shared files.
+
+[Demo folder](demos/03-sorting-and-blending/) · [Implementation notes in Chinese](demos/03-sorting-and-blending/README.md)
 
 Run the geometry checks from the repository root if you have Node.js installed.
 

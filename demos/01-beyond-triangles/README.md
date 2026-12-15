@@ -1,5 +1,9 @@
 # 三角形之外
 
+[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/) · [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/01-beyond-triangles/)
+
+![演示录屏，展示点云、高斯投影和透明度合成](experiment.gif)
+
 打开 [`index.html`](index.html) 即可运行。Demo 使用原生 JavaScript、WebGL 和 Canvas 2D，样例几何在浏览器内生成。
 
 界面默认使用英文。右上角可在英文和简体中文之间切换，浏览器支持本地存储时会记住选择。

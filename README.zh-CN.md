@@ -32,9 +32,15 @@
 
 ## 03 · 多个高斯重叠时，像素的颜色由谁决定？
 
-[打开交互演示](demos/03-sorting-and-blending/index.html) · [实验说明](demos/03-sorting-and-blending/README.md)
-
 旋转相机、交换深度顺序，点击像素查看每层的颜色贡献。调整提前终止阈值，对比合成次数和颜色误差。
+
+[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
+
+![演示录屏，展示高斯排序、相机旋转、像素取样和提前终止](demos/03-sorting-and-blending/experiment.gif)
+
+- 切换到**两个高斯**，交换合成顺序，对比中心像素的 RGB。
+- 拖动世界空间视图观察高斯分布，拖动渲染结果旋转相机，点击像素查看每层贡献。
+- 增加层数并调整**终止阈值**，比较合成次数和颜色误差。
 
 ## 本地运行
 
@@ -45,6 +51,10 @@
 第二个 Demo 用浏览器打开 `demos/02-single-gaussian/index.html` 即可离线运行。
 
 [Demo 目录](demos/02-single-gaussian/) · [实现说明](demos/02-single-gaussian/README.md)
+
+第三个 Demo 可离线打开 `demos/03-sorting-and-blending/index.html`，请保留前两篇的目录结构。
+
+[Demo 目录](demos/03-sorting-and-blending/) · [实现说明](demos/03-sorting-and-blending/README.md)
 
 如果已安装 Node.js，可在仓库根目录运行几何检查。
 

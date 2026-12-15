@@ -1,5 +1,9 @@
 # 03 · Sorting & blending Gaussians
 
+[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/) · [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
+
+![演示录屏，展示高斯排序、相机旋转、像素取样和提前终止](experiment.gif)
+
 直接打开 [index.html](index.html)，右上角切换中文。页面复用第一篇的场景和透视投影、第二篇的基础样式，离线使用时请保留 demos 目录结构。
 
 ## 世界空间与渲染结果
