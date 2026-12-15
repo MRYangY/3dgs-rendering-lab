@@ -34,7 +34,7 @@ How does a 3D ellipsoid become a soft ellipse on screen? Follow one Gaussian fro
 
 Orbit the camera, reverse depth order and inspect each layer’s contribution to a pixel. Compare early termination with full compositing.
 
-[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
+**[Read the article](articles/03-sorting-and-blending/en.md)** · [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
 
 ![Demo recording showing depth order, camera orbit, pixel inspection and early termination](demos/03-sorting-and-blending/experiment.gif)
 

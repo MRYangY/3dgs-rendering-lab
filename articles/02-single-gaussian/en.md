@@ -323,4 +323,4 @@ In the next article, I'd like to explore what happens when several Gaussians cov
 
 ---
 
-[Previous · Beyond Triangles](../01-beyond-triangles/en.md)
+[Previous · Beyond Triangles](../01-beyond-triangles/en.md) · [Next · When a Million Gaussians Overlap, What Determines the Color of a Pixel?](../03-sorting-and-blending/en.md)

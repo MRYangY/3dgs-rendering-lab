@@ -34,7 +34,7 @@
 
 旋转相机、交换深度顺序，点击像素查看每层的颜色贡献。调整提前终止阈值，对比合成次数和颜色误差。
 
-[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
+**[阅读中文文章](articles/03-sorting-and-blending/zh-CN.md)** · [打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/03-sorting-and-blending/)
 
 ![演示录屏，展示高斯排序、相机旋转、像素取样和提前终止](demos/03-sorting-and-blending/experiment.gif)
 

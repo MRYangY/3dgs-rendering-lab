@@ -323,4 +323,4 @@ Tile Binning 可以类比给屏幕上的每个小区域建立一份 Gaussian 候
 
 ---
 
-[上一篇 · 三角形之外](../01-beyond-triangles/zh-CN.md)
+[上一篇 · 三角形之外](../01-beyond-triangles/zh-CN.md) · [下一篇 · 当百万个高斯重叠时，像素的颜色由谁决定？](../03-sorting-and-blending/zh-CN.md)
