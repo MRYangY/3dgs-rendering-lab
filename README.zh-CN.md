@@ -30,6 +30,12 @@
 - 开关**包围盒**、**等高线**和**像素网格**，观察高斯在屏幕上的覆盖范围。
 - 点击右图，用方向键逐个像素移动，比较相邻像素的高斯权重和 Alpha 值。
 
+## 03 · 多个高斯重叠时，像素的颜色由谁决定？
+
+[打开交互演示](demos/03-sorting-and-blending/index.html) · [实验说明](demos/03-sorting-and-blending/README.md)
+
+旋转相机、交换深度顺序，点击像素查看每层的颜色贡献。调整提前终止阈值，对比合成次数和颜色误差。
+
 ## 本地运行
 
 克隆或下载仓库，用支持 WebGL 的浏览器打开 `demos/01-beyond-triangles/index.html`。Demo 使用原生 JavaScript、WebGL 和 Canvas 2D。界面默认使用英文，右上角可切换到简体中文。
@@ -45,6 +51,7 @@
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
 node --test demos/02-single-gaussian/math.test.cjs
+node --test demos/03-sorting-and-blending/renderer.test.cjs
 ```
 
 ## 许可证

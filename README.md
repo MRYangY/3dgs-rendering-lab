@@ -30,6 +30,12 @@ How does a 3D ellipsoid become a soft ellipse on screen? Follow one Gaussian fro
 - Toggle **Bounds**, **Contours**, and **Pixel grid** to inspect the footprint.
 - Click the right view and use the arrow keys to compare weights and alpha at neighboring pixels.
 
+## 03 · Sorting & blending Gaussians
+
+[Open the interactive demo](demos/03-sorting-and-blending/index.html) · [Experiment guide](demos/03-sorting-and-blending/README.md)
+
+Orbit the camera, reverse depth order and inspect each layer’s contribution to a pixel. Compare early termination with full compositing.
+
 ## Run locally
 
 Clone or download the repository and open `demos/01-beyond-triangles/index.html` in a WebGL-capable browser. The demo uses vanilla JavaScript, WebGL, and Canvas 2D. It opens in English by default and offers a Simplified Chinese toggle.
@@ -45,6 +51,7 @@ Run the geometry checks from the repository root if you have Node.js installed.
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
 node --test demos/02-single-gaussian/math.test.cjs
+node --test demos/03-sorting-and-blending/renderer.test.cjs
 ```
 
 ## License

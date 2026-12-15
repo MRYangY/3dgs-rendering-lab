@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Sorting &amp; Blending</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="../02-single-gaussian/index.html" data-zh="← 02 单个高斯">← 02 Single Gaussian</a><strong>3DGS RENDERING LAB / 03</strong><button id="lang">中文</button></header>
+<h1 data-zh="多个高斯重叠时，像素的颜色由谁决定？">Sorting &amp; blending Gaussians</h1>
+<main>
+<section>
+<h2><span data-zh="世界空间">World space</span><small>1σ</small><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="home" data-zh="复位">Reset</button></h2>
+<canvas id="world" width="900" height="900" aria-label="World space"></canvas>
+<footer data-zh="拖动单独观察场景 · 金线为取样视线">Drag to orbit independently · Gold ray traces the pixel</footer>
+</section>
+<section>
+<h2><span data-zh="渲染结果">Render</span><small id="stats"></small></h2>
+<div class="view"><canvas width="401" height="401" aria-label="Gaussian render"></canvas><b id="marker"></b></div>
+<footer data-zh="拖动旋转相机 · 点击取样">Drag to orbit · Click to inspect</footer>
+</section>
+<section class="inspector">
+<h2><span data-zh="像素检查器">Pixel inspector</span><small id="coord"></small></h2>
+<article>
+<div id="result"></div>
+<p id="reference"></p>
+<div id="bar"></div>
+<p data-zh="色条宽度表示颜色权重，末段为背景。">Segment width shows weight, ending with the background.</p>
+<div class="scroll"><table>
+<thead><tr><th>ID</th><th>Z</th><th>α</th><th>Tᵢ α</th><th>Tᵢ₊₁</th><th>Δ RGB</th></tr></thead>
+<tbody></tbody></table></div>
+<p data-zh="Z 为中心深度。每行用剩余透射率 Tᵢ 乘以该层 α，得到颜色权重。">Z is center depth. Multiply incoming transmittance by α to get each layer’s weight.</p>
+<code>Δ RGB = Tᵢ αᵢ RGBᵢ<br>Tᵢ₊₁ = Tᵢ (1 − αᵢ)</code>
+</article></section>
+<aside>
+<h2><span data-zh="实验设置">Experiment</span><button id="reset" data-zh="重置">Reset</button></h2>
+<label data-zh="场景" for="scene">Scene</label>
+<select id="scene"><option value="2" data-zh="两个高斯">Two Gaussians</option><option value="8" selected data-zh="多层高斯">Layer stack</option><option value="0" data-zh="圆环与球体">Torus + sphere</option></select>
+<label for="order" data-zh="合成顺序">Compositing order</label>
+<select id="order"><option value="depth" data-zh="由近到远">Near → far</option><option value="reverse" data-zh="反序实验 · 远层优先">Reversed · far first</option><option value="fixed" data-zh="关闭排序 · 固定 ID">Unsorted · fixed ID</option></select>
+<div id="ranges"></div>
+<p data-zh="所有模式沿用前向合成公式。反序会把远层当作前景。T 低于阈值时停止叠加，0 表示关闭。">All modes use the same front-to-back equation. Reversing treats distant layers as foreground. Stop when T falls below the threshold. Zero disables the cutoff.</p>
+</aside></main>
+<script src="../01-beyond-triangles/src/scene.js"></script>
+<script src="scene.js"></script><script src="renderer.js"></script><script src="world.js"></script><script src="inspector.js"></script>
+</html>

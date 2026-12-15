@@ -1,0 +1,34 @@
+@import "../02-single-gaussian/style.css";
+main{grid-template-columns:1fr 1fr 248px;align-items:start}
+.inspector{grid-column:1/3}
+section h2{min-height:60px}
+section h2 button{padding:6px 9px}
+tbody tr:hover{background:#323940}
+@media(min-width:1101px){main aside{grid-column:3;grid-row:1/3}}
+@media(min-width:791px){
+  .inspector article{display:grid;grid-template-columns:38% 1fr;column-gap:20px}
+  .scroll{grid-column:2;grid-row:1/7}
+  .inspector p{margin:8px 0}
+}
+.view{position:relative}
+#marker{position:absolute;width:13px;height:13px;border:2px solid white;box-shadow:0 0 0 1px #111,inset 0 0 0 1px #111;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+article{padding:0 16px 18px}
+aside{grid-area:auto;padding:16px}
+aside h2{padding:0 0 10px;justify-content:space-between}
+label{display:flex;justify-content:space-between;margin:12px 0 6px}
+select{width:100%;background:#252b30;color:inherit;padding:8px;border:1px solid #454b50;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:0}
+output,code{color:var(--mint);font:14px/1.6 var(--mono)}
+#result{display:flex;align-items:center;gap:10px;font:22px var(--mono)}
+em{display:inline-block;border:1px solid #ffffff44;width:10px;height:10px;border-radius:3px;margin-right:4px}
+#result em{width:42px;height:34px}
+#bar{display:flex;height:14px;border-radius:4px;overflow:hidden;outline:1px solid #ffffff24}
+.scroll{overflow:auto;max-height:272px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font:12px var(--mono);font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 3px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#242a2e;color:var(--mint)}
+td:first-child{text-align:left}
+td:nth-child(4){color:var(--gold)}
+p{font-size:13px;color:var(--dim);line-height:1.5}
+@media(max-width:1100px){main{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}#ranges{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
+@media(max-width:790px){main{display:flex;flex-direction:column}section,aside{width:100%}header{font-size:10px}article{padding:0 9px 12px}h1{font-size:23px}}
