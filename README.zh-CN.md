@@ -42,6 +42,18 @@
 - 拖动世界空间视图观察高斯分布，拖动渲染结果旋转相机，点击像素查看每层贡献。
 - 增加层数并调整**终止阈值**，比较合成次数和颜色误差。
 
+## 04 · Gaussian 光栅化
+
+跟踪一个 Gaussian 如何经过 Tile 分桶、前缀和、基数排序与像素合成。对比 CPU 上的工作量，并在支持 WebGPU 的设备上运行 GPU 合成。
+
+[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
+
+![演示录屏，展示 Tile 覆盖、前缀和、基数排序与负载对比](demos/04-gaussian-rasterizer/experiment.gif)
+
+- 拖动 Gaussian 跨越 Tile 边界，在**前缀和**和**生成引用**中追踪它的记录。
+- 逐趟查看**排序**，在**区间**里选择一个 Tile，再检查候选怎样合成到一个像素。
+- 对比不同 Tile 尺寸的负载和缓冲开销，再测量当前渲染器的耗时。
+
 ## 本地运行
 
 克隆或下载仓库，用支持 WebGL 的浏览器打开 `demos/01-beyond-triangles/index.html`。Demo 使用原生 JavaScript、WebGL 和 Canvas 2D。界面默认使用英文，右上角可切换到简体中文。
@@ -56,12 +68,18 @@
 
 [Demo 目录](demos/03-sorting-and-blending/) · [实现说明](demos/03-sorting-and-blending/README.md)
 
-如果已安装 Node.js，可在仓库根目录运行几何检查。
+直接打开 `demos/04-gaussian-rasterizer/index.html` 可使用 CPU 模式。支持 WebGPU 时，可通过本地服务或 HTTPS 启用 GPU 合成。
+
+[Demo 目录及操作说明](demos/04-gaussian-rasterizer/)
+
+如果已安装 Node.js，可在仓库根目录运行实验和发布检查。
 
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
 node --test demos/02-single-gaussian/math.test.cjs
 node --test demos/03-sorting-and-blending/renderer.test.cjs
+node --test demos/04-gaussian-rasterizer/rasterizer.test.cjs
+node --test demos/publication.test.cjs
 ```
 
 ## 许可证

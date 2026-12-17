@@ -42,6 +42,18 @@ Orbit the camera, reverse depth order and inspect each layer’s contribution to
 - Drag the world view to inspect the scene. Drag the render to orbit the camera, then click a pixel to see each layer’s contribution.
 - Increase the layer count and adjust **Stop below T** to compare blend counts and color error.
 
+## 04 · Gaussian Rasterizer
+
+Follow a Gaussian through tile binning, prefix sums, radix sorting, and per-pixel compositing. Compare tile work on the CPU and run the blend with WebGPU on supported devices.
+
+[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
+
+![Demo recording showing tile overlap, prefix sums, radix passes, and load comparisons](demos/04-gaussian-rasterizer/experiment.gif)
+
+- Drag a Gaussian across tile boundaries, then trace its references through **Scan** and **Emit**.
+- Step through **Sort**, select a tile in **Ranges**, and inspect how a pixel blends its candidates.
+- Compare tile sizes, load and buffer costs, then measure the selected renderer.
+
 ## Run locally
 
 Clone or download the repository and open `demos/01-beyond-triangles/index.html` in a WebGL-capable browser. The demo uses vanilla JavaScript, WebGL, and Canvas 2D. It opens in English by default and offers a Simplified Chinese toggle.
@@ -56,12 +68,18 @@ Open `demos/03-sorting-and-blending/index.html` offline. Keep the first two demo
 
 [Demo folder](demos/03-sorting-and-blending/) · [Implementation notes in Chinese](demos/03-sorting-and-blending/README.md)
 
-Run the geometry checks from the repository root if you have Node.js installed.
+Open `demos/04-gaussian-rasterizer/index.html` for the CPU path. Run from a local server or HTTPS to enable WebGPU when supported.
+
+[Demo folder and controls](demos/04-gaussian-rasterizer/)
+
+Run the publication and experiment tests from the repository root if you have Node.js installed.
 
 ```bash
 node --test demos/01-beyond-triangles/scene.test.cjs
 node --test demos/02-single-gaussian/math.test.cjs
 node --test demos/03-sorting-and-blending/renderer.test.cjs
+node --test demos/04-gaussian-rasterizer/rasterizer.test.cjs
+node --test demos/publication.test.cjs
 ```
 
 ## License

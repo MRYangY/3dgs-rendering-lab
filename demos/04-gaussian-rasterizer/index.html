@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <title>Gaussian Rasterizer Lab · 3DGS Rendering Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="site-header">
+    <div><a class="series" href="../03-sorting-and-blending/" data-i18n="back">← 3DGS RENDERING LAB / 03</a>
+      <h1 data-i18n="title">Gaussian Rasterizer Lab</h1></div>
+    <button id="language" type="button" lang="zh-CN">简体中文</button>
+  </header>
+  <nav class="pipeline" aria-label="Rasterizer steps" data-aria="steps">
+    <button type="button" data-step="project" data-i18n="project">Project</button>
+    <button type="button" data-step="bin" data-i18n="bin">Bin</button>
+    <button type="button" data-step="scan" data-i18n="scan">Scan</button>
+    <button type="button" data-step="duplicate" data-i18n="duplicate">Emit</button>
+    <button type="button" data-step="sort" data-i18n="sort">Sort</button>
+    <button type="button" data-step="ranges" data-i18n="ranges">Ranges</button>
+    <button type="button" data-step="blend" data-i18n="blend">Blend</button>
+    <button type="button" data-step="compare" data-i18n="compare">Compare</button>
+  </nav>
+  <div class="workspace">
+    <div class="render-column">
+      <section class="panel viewport" aria-labelledby="viewport-title">
+        <div class="panel-head">
+          <h2 id="viewport-title" data-i18n="viewport">Render viewport</h2>
+          <span id="resolution"></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="cpu-canvas" aria-hidden="true"></canvas>
+          <canvas id="gpu-canvas" aria-hidden="true" hidden></canvas>
+          <canvas id="overlay" tabindex="0" aria-label="Render viewport. Use arrow keys to inspect pixels." data-aria="viewportAria"></canvas>
+        </div>
+        <div class="view-controls">
+          <label><input type="checkbox" id="grid" checked> <span data-i18n="grid">Tile grid</span></label>
+          <label><input type="checkbox" id="heat"> <span data-i18n="heat">Load heatmap</span></label>
+          <button type="button" id="reset" data-i18n="reset">Reset scene</button>
+        </div>
+      </section>
+      <section class="panel telemetry" aria-labelledby="stats-title">
+        <div class="panel-head"><h2 id="stats-title" data-i18n="stats">Frame statistics</h2><span id="timing"></span></div>
+        <dl id="metrics"></dl>
+      </section>
+    </div>
+    <section class="panel inspector" aria-labelledby="step-title">
+      <div class="panel-head"><h2 id="step-title"></h2><span id="selection"></span></div>
+      <div class="fields">
+        <label><span data-i18n="scene">Scene</span><select id="scene">
+          <option value="boundary" data-i18n="boundary">Boundary case</option>
+          <option value="torus" data-i18n="torus">Torus &amp; layers</option>
+          <option value="wide" data-i18n="wide">Wide splats</option>
+        </select></label>
+        <label><span data-i18n="tileSize">Tile size</span><select id="tile-size">
+          <option value="8">8 × 8</option><option value="16" selected>16 × 16</option>
+          <option value="32">32 × 32</option><option value="64">64 × 64</option>
+        </select></label>
+        <label><span data-i18n="backend">Renderer</span><select id="backend">
+          <option value="tiles" data-i18n="tiles">Tile CPU</option>
+          <option value="bounds" data-i18n="bounds">AABB CPU</option>
+          <option value="gpu" data-i18n="gpu" disabled>Tile WebGPU</option>
+        </select></label>
+        <label id="gaussian-control"><span data-i18n="gaussian">Gaussian</span><select id="gaussian">
+          <option value="0">A</option><option value="1">B</option><option value="2">C</option>
+        </select></label>
+        <label id="scale-control" hidden><span data-i18n="scale">Gaussian count</span><select id="scale">
+          <option value="256">256</option><option value="2048">2,048</option><option value="8192">8,192</option>
+        </select></label>
+      </div>
+      <p id="renderer-status" class="status" role="status"></p>
+      <div class="step-content">
+        <p id="step-description"></p>
+        <div id="step-actions"></div>
+        <div id="detail"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="../01-beyond-triangles/src/scene.js" defer></script>
+<script src="rasterizer.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="webgpu.js" defer></script>
+<script src="locale.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
