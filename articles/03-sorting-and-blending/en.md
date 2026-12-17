@@ -285,7 +285,7 @@ Depth determines the approximate order. Alpha determines the local influence. Tr
 
 Understanding the equations is one thing. Watching them change as you rotate a camera, select a pixel, or reverse the compositing order makes the behavior much easier to understand.
 
-Next: **Inside the Gaussian Rasterizer — How the GPU Renders Millions of Gaussians.**
+Next: **[Inside the Gaussian Rasterizer — How the GPU Renders Millions of Gaussians.](../04-gaussian-rasterizer/en.md)**
 
 ---
 

@@ -1,5 +1,7 @@
 # 04 · Gaussian Rasterizer Lab
 
+[English article](../../articles/04-gaussian-rasterizer/en.md) · [中文文章](../../articles/04-gaussian-rasterizer/zh-CN.md)
+
 [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/) · [打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
 
 ![Interactive recording of binning, prefix sums, radix sorting, and tile comparison](experiment.gif)

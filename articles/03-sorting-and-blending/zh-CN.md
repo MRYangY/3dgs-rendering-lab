@@ -293,7 +293,7 @@ Depth 决定近似的可见性顺序，Alpha 决定局部影响，Transmittance 
 
 理解公式是一回事，能够旋转相机、选择任意像素、交换合成顺序，并亲眼看到这些数值的变化，又是另一回事。这也是我做这个 Rendering Lab 的初衷。
 
-下一篇：**3DGS 渲染实验室 04｜深入 Gaussian Rasterizer：GPU 如何渲染数百万个 Gaussian？**
+下一篇：**[3DGS 渲染实验室 04｜深入 Gaussian Rasterizer：GPU 如何渲染数百万个 Gaussian？](../04-gaussian-rasterizer/zh-CN.md)**
 
 ---
 

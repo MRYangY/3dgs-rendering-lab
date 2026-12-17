@@ -46,7 +46,7 @@ Orbit the camera, reverse depth order and inspect each layer’s contribution to
 
 Follow a Gaussian through tile binning, prefix sums, radix sorting, and per-pixel compositing. Compare tile work on the CPU and run the blend with WebGPU on supported devices.
 
-[Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
+**[Read the article](articles/04-gaussian-rasterizer/en.md)** · [Open the live demo](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
 
 ![Demo recording showing tile overlap, prefix sums, radix passes, and load comparisons](demos/04-gaussian-rasterizer/experiment.gif)
 

@@ -46,7 +46,7 @@
 
 跟踪一个 Gaussian 如何经过 Tile 分桶、前缀和、基数排序与像素合成。对比 CPU 上的工作量，并在支持 WebGPU 的设备上运行 GPU 合成。
 
-[打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
+**[阅读中文文章](articles/04-gaussian-rasterizer/zh-CN.md)** · [打开在线演示](https://mryangy.github.io/3dgs-rendering-lab/demos/04-gaussian-rasterizer/)
 
 ![演示录屏，展示 Tile 覆盖、前缀和、基数排序与负载对比](demos/04-gaussian-rasterizer/experiment.gif)
 
